@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratul Logo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Orbitron:wght@400;500&display=swap');
+        
+        body {
+            margin: 0;
+            background: #000;
+            min-height: 100vh;
+        }
+        
+        .ratul-logo {
+            cursor: pointer;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px;
+        }
+        
+        .ratul-text {
+            font-family: 'Orbitron', 'Major Mono Display', monospace;
+            font-size: 36px;
+            font-weight: 500;
+            color: #fff;
+            position: relative;
+            letter-spacing: -1px;
+            display: flex;
+        }
+        
+        .heartbeat-line {
+            position: absolute;
+            height: 50px;
+            width: 100%;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            overflow: hidden;
+        }
+        
+        .signal-path {
+            stroke: #00a1ff;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            filter: drop-shadow(0 0 2px #00a1ff);
+        }
+        
+        @keyframes draw-path {
+            to { stroke-dashoffset: 0; }
+        }
+        
+        .ratul-logo:hover .signal-path {
+            animation: draw-path 2s linear forwards;
+        }
+        
+        .ratul-text span:nth-child(3) {
+            color: #00a1ff;
+            margin: 0 -3px;
+            text-shadow: 0 0 8px rgba(0, 161, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="ratul-logo" id="logo">
+        <div class="ratul-text">
+            <span>R</span>
+            <span>A</span>
+            <span>T</span>
+            <span>U</span>
+            <span>L</span>
+        </div>
+        <svg class="heartbeat-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path class="signal-path" d="M 0,50 
+                                       C 7.5,20 15,20 30,50
+                                       S 45,80 60,20
+                                       S 75,80 90,50
+                                       L 100,50" />
+        </svg>
+    </div>
+
+    <script>
+        document.getElementById('logo').addEventListener('click', function() {
+            window.location.href = 'http://www.ratul.com';
+        });
+    </script>
+</body>
+</html>

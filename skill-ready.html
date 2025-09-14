@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .skill-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1s ease-out;
+        }
+        
+        .skill-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-section.exit {
+            opacity: 0;
+            transform: translateY(-100px);
+        }
+        
+        .skill-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            width: 100%;
+            gap: 4rem;
+        }
+        
+        .skill-content.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .skill-text {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .skill-content.reverse .skill-text {
+            text-align: right;
+        }
+        
+        .skill-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out 0.2s;
+        }
+        
+        .skill-section.active .skill-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-section.exit .skill-title {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        
+        .skill-description {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #cccccc;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out 0.4s;
+        }
+        
+        .skill-section.active .skill-description {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-section.exit .skill-description {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        
+        .skill-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateX(80px) scale(0.8);
+            transition: all 1s ease-out 0.4s;
+            flex-shrink: 0;
+        }
+        
+        .skill-content.reverse .skill-image {
+            transform: translateX(-80px) scale(0.8);
+        }
+        
+        .skill-section.active .skill-image {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+        
+        .skill-section.active .skill-content.reverse .skill-image {
+            transform: translateX(0) scale(1);
+        }
+        
+        .skill-section.exit .skill-image {
+            opacity: 0;
+            transform: translateX(-80px) scale(0.8);
+        }
+        
+        .skill-section.exit .skill-content.reverse .skill-image {
+            transform: translateX(80px) scale(0.8);
+        }
+        
+        .skill-level {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out 0.8s;
+        }
+        
+        .skill-content.reverse .skill-level {
+            justify-content: flex-end;
+        }
+        
+        .skill-section.active .skill-level {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-section.exit .skill-level {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        
+        .skill-bar {
+            width: 200px;
+            height: 8px;
+            background-color: #333;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transform: translateX(-100%);
+            transition: transform 1.2s ease-out 1s;
+        }
+        
+        .skill-section.active .skill-progress {
+            transform: translateX(0);
+        }
+        
+        .skill-section.exit .skill-progress {
+            transform: translateX(-100%);
+        }
+        
+        .skill-percentage {
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 500;
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+        }
+        
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+            color: #fff;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .skill-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .skill-content.reverse {
+                flex-direction: column;
+            }
+            
+            .skill-text {
+                text-align: center;
+            }
+            
+            .skill-content.reverse .skill-text {
+                text-align: center;
+            }
+            
+            .skill-title {
+                font-size: 2.5rem;
+            }
+            
+            .skill-description {
+                font-size: 1rem;
+            }
+            
+            .skill-image {
+                width: 200px;
+                height: 200px;
+                transform: translateY(30px) scale(0.8);
+            }
+            
+            .skill-content.reverse .skill-image {
+                transform: translateY(30px) scale(0.8);
+            }
+            
+            .skill-section.active .skill-image {
+                transform: translateY(0) scale(1);
+            }
+            
+            .skill-level {
+                justify-content: center;
+            }
+            
+            .skill-content.reverse .skill-level {
+                justify-content: center;
+            }
+            
+            .skill-bar {
+                width: 150px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .skill-title {
+                font-size: 2rem;
+            }
+            
+            .skill-image {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .skill-bar {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- C, C++ Programming -->
+    <section class="skill-section" id="cpp">
+        <div class="skill-content">
+            <div class="skill-text">
+                <h2 class="skill-title">C, C++ Programming</h2>
+                <p class="skill-description">
+                    Advanced C and C++ programming with expertise in competitive programming. 
+                    Solved 500+ problems on platforms like Codeforces, Beecrowd, and HackerRank. 
+                    Strong foundation in data structures and algorithms.
+                </p>
+                <div class="skill-level">
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%;"></div>
+                    </div>
+                    <span class="skill-percentage">90%</span>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1542621334-a254cf47733d?w=400&h=400&fit=crop" alt="C, C++ Programming" class="skill-image">
+        </div>
+    </section>
+
+    <!-- Flutter Developer -->
+    <section class="skill-section" id="flutter">
+        <div class="skill-content reverse">
+            <div class="skill-text">
+                <h2 class="skill-title">Flutter Developer</h2>
+                <p class="skill-description">
+                    Experienced Flutter developer with expertise in cross-platform mobile app development. 
+                    Proficient in Dart programming language, UI/UX design, and state management solutions. 
+                    Skilled in creating responsive and performant mobile applications.
+                </p>
+                <div class="skill-level">
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%;"></div>
+                    </div>
+                    <span class="skill-percentage">80%</span>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=400&h=400&fit=crop" alt="Flutter Developer" class="skill-image">
+        </div>
+    </section>
+
+    <!-- Data Structures -->
+    <section class="skill-section" id="data-structures">
+        <div class="skill-content">
+            <div class="skill-text">
+                <h2 class="skill-title">Data Structures</h2>
+                <p class="skill-description">
+                    Comprehensive knowledge of fundamental and advanced data structures including 
+                    arrays, linked lists, trees, graphs, heaps, and hash tables. Efficient implementation 
+                    and optimization techniques.
+                </p>
+                <div class="skill-level">
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 60%;"></div>
+                    </div>
+                    <span class="skill-percentage">60%</span>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=400&fit=crop" alt="Data Structures" class="skill-image">
+        </div>
+    </section>
+
+    <!-- Algorithms -->
+    <section class="skill-section" id="algorithms">
+        <div class="skill-content reverse">
+            <div class="skill-text">
+                <h2 class="skill-title">Algorithms</h2>
+                <p class="skill-description">
+                    Strong algorithmic thinking with expertise in dynamic programming, graph algorithms, 
+                    sorting, searching, and optimization techniques. Experience in ACM-ICPC style competitions.
+                </p>
+                <div class="skill-level">
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 75%;"></div>
+                    </div>
+                    <span class="skill-percentage">75%</span>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=400&fit=crop" alt="Algorithms" class="skill-image">
+        </div>
+    </section>
+
+    <!-- Blockchain & Crypto -->
+    <section class="skill-section" id="blockchain">
+        <div class="skill-content">
+            <div class="skill-text">
+                <h2 class="skill-title">Blockchain & Crypto</h2>
+                <p class="skill-description">
+                    2+ years of experience in blockchain technology and cryptocurrency ecosystem. 
+                    Deep understanding of smart contracts, DeFi protocols, NFT standards, and 
+                    cryptocurrency trading strategies.
+                </p>
+                <div class="skill-level">
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%;"></div>
+                    </div>
+                    <span class="skill-percentage">90%</span>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1639762681057-408e52192e55?w=400&h=400&fit=crop" alt="Blockchain & Crypto" class="skill-image">
+        </div>
+    </section>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+        </svg>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: [0, 0.3, 0.7, 1],
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const section = entry.target;
+                
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.3) {
+                    // Section is entering viewport
+                    section.classList.remove('exit');
+                    section.classList.add('active');
+                } else if (entry.isIntersecting && entry.intersectionRatio < 0.3) {
+                    // Section is partially visible but not active
+                    section.classList.remove('active', 'exit');
+                } else if (!entry.isIntersecting) {
+                    // Section is leaving viewport
+                    if (entry.boundingClientRect.top < 0) {
+                        // Section is scrolling up (above viewport)
+                        section.classList.remove('active');
+                        section.classList.add('exit');
+                    } else {
+                        // Section is scrolling down (below viewport)
+                        section.classList.remove('active', 'exit');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all skill sections
+        document.querySelectorAll('.skill-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scrolling for better UX
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add smooth scrolling behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+            
+            // Hide scroll indicator when at bottom
+            window.addEventListener('scroll', () => {
+                const scrollIndicator = document.querySelector('.scroll-indicator');
+                const scrollTop = window.pageYOffset;
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight;
+                
+                if (scrollTop + windowHeight >= documentHeight - 100) {
+                    scrollIndicator.style.opacity = '0';
+                } else {
+                    scrollIndicator.style.opacity = '1';
+                }
+            });
+        });
+
+        // Optional: Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const sections = document.querySelectorAll('.skill-section');
+            const currentSection = Array.from(sections).findIndex(section => {
+                const rect = section.getBoundingClientRect();
+                return rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2;
+            });
+
+            if (e.key === 'ArrowDown' && currentSection < sections.length - 1) {
+                sections[currentSection + 1].scrollIntoView({ behavior: 'smooth' });
+            } else if (e.key === 'ArrowUp' && currentSection > 0) {
+                sections[currentSection - 1].scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
